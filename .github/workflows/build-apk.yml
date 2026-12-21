@@ -34,6 +34,8 @@ jobs:
     - name: Install Android SDK components
       run: |
         export SDK_ROOT=$HOME/.buildozer/android/platform/android-sdk
+        export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
+        export PATH="$JAVA_HOME/bin:$PATH"
         mkdir -p "$SDK_ROOT/cmdline-tools"
         cd /tmp
         wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline-tools.zip
