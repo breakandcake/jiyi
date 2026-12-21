@@ -31,6 +31,12 @@ jobs:
       run: |
         pip3 install --user buildozer cython==0.29.33
 
+    - name: Install Android SDK components
+      run: |
+        export PATH=$PATH:~/.local/bin
+        yes | sdkmanager --licenses || true
+        sdkmanager "platforms;android-33" "build-tools;33.0.2"
+
     - name: Build with Buildozer
       run: |
         export PATH=$PATH:~/.local/bin
