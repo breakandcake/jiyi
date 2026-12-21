@@ -44,6 +44,8 @@ jobs:
         export PATH="$SDK_ROOT/cmdline-tools/latest/bin:$PATH"
         yes | sdkmanager --licenses || true
         sdkmanager --sdk_root="$SDK_ROOT" "platforms;android-33" "build-tools;33.0.2"
+        mkdir -p "$SDK_ROOT/tools/bin"
+        ln -sf "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "$SDK_ROOT/tools/bin/sdkmanager"
         
     - name: Build with Buildozer
       run: |
