@@ -60,6 +60,7 @@ jobs:
           sed -i "s/'android'\]/]/g" "$P4A_DIR/pythonforandroid/recipes/kivy/__init__.py" 2>/dev/null || true
           sed -i "s/version = '2.3.1'/version = '2.3.0'/g" "$P4A_DIR/pythonforandroid/recipes/kivy/__init__.py" 2>/dev/null || true
           sed -i "s/version = '1.7.0'/version = '1.8.0'/g" "$P4A_DIR/pythonforandroid/recipes/pyjnius/__init__.py" 2>/dev/null || true
+          sed -i "s/version = '3.14.2'/version = '3.11.9'/g" "$P4A_DIR/pythonforandroid/recipes/hostpython3/__init__.py" 2>/dev/null || true
         fi
         buildozer android debug
 
