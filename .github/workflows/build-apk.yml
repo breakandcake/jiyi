@@ -13,6 +13,8 @@ jobs:
 
       - name: Install stable Android SDK
         run: |
+          export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
+          export PATH="$JAVA_HOME/bin:$PATH"
           export SDK_ROOT=$HOME/.buildozer/android/platform/android-sdk
           mkdir -p "$SDK_ROOT/cmdline-tools"
           cd /tmp
