@@ -46,15 +46,22 @@ jobs:
         sdkmanager --sdk_root="$SDK_ROOT" "platforms;android-33" "build-tools;33.0.2"
         mkdir -p "$SDK_ROOT/tools/bin"
         ln -sf "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "$SDK_ROOT/tools/bin/sdkmanager"
-        
+
     - name: Build with Buildozer
       run: |
         export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
         export PATH="$JAVA_HOME/bin:$PATH:$HOME/.local/bin"
-        sed -i "s/'android'\]/]/" ~/.buildozer/android/platform/python-for-android/pythonforandroid/recipes/kivy/__init__.py || true
-        grep -Rn "2.3.1" ~/.buildozer/android/platform/python-for-android/pythonforandroid/recipes/kivy || true
+        export SDK_ROOT=$HOME/.buildozer/android/platform/android-sdk
+        P4A_DIR="$HOME/.buildozer/android/platform/python-for-android"
+        if [ ! -d "$P4A_DIR" ]; then
+          P4A_DIR=$(find "$HOME/.buildozer" -type d -name python-for-android | head -n 1)
+        fi
+        if [ -n "$P4A_DIR" ]; then
+          sed -i "s/'android'\]/]/g" "$P4A_DIR/pythonforandroid/recipes/kivy/__init__.py" 2>/dev/null || true
+          sed -i "s/version = '2.3.1'/version = '2.3.0'/g" "$P4A_DIR/pythonforandroid/recipes/kivy/__init__.py" 2>/dev/null || true
+        fi
         buildozer android debug
-        
+
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
