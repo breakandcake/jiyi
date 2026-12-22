@@ -16,7 +16,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
-        python-version: '3.10'
+        python-version: '3.11'
 
     - name: Install system dependencies
       run: |
@@ -51,6 +51,7 @@ jobs:
       run: |
         export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
         export PATH="$JAVA_HOME/bin:$PATH:$HOME/.local/bin"
+        export P4A_PYTHON_VERSION=3.11
         P4A_DIR="$HOME/.buildozer/android/platform/python-for-android"
         if [ ! -d "$P4A_DIR" ]; then
           P4A_DIR=$(find "$HOME/.buildozer" -type d -name python-for-android | head -n 1)
