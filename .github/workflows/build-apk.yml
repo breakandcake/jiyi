@@ -52,6 +52,7 @@ jobs:
         export JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
         export PATH="$JAVA_HOME/bin:$PATH:$HOME/.local/bin"
         sed -i "s/'android'\]/]/" ~/.buildozer/android/platform/python-for-android/pythonforandroid/recipes/kivy/__init__.py || true
+        grep -Rn "2.3.1" ~/.buildozer/android/platform/python-for-android/pythonforandroid/recipes/kivy || true
         buildozer android debug
         
     - name: Upload APK
