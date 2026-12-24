@@ -19,7 +19,7 @@ global_ans1 = None
 global_ans2 = None
 global_ans3 = None
 
-FONT_PATH = "msyh.ttc"
+FONT_PATH = "NotoSansSC.otf"
 
 class ActionCircle(Button):
     def __init__(self, **kwargs):
